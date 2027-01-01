@@ -273,7 +273,6 @@ class TAPShape:
     def normalize(self, config_dict):
         """Normalize values where required."""
         self._normalize_default_shapeID(config_dict)
-        self._warn_if_value_not_urilike()
         return self
 
     def _normalize_default_shapeID(self, config_dict):
@@ -282,17 +281,6 @@ class TAPShape:
             self.shapeID = config_dict.get("default_shape_identifier", "default")
         return self
 
-    def _warn_if_value_not_urilike(self):
-        """Warns when values of given elements do not look like URIs."""
-        elements_that_may_take_uris = ["shapeID"]
-        for elem in elements_that_may_take_uris:
-            value = getattr(self, elem)
-            warning = f"Value '{value}' does not look like a URI."
-            if value:
-                if not looks_like_uri_or_curie(value):
-                    self.shape_warns[elem] = warning
-        return self
-
     def get_warnings(self):
-        """Emit warnings dictionary self.shape_warns, populated by normalize() method."""
+        """Return a copy of the warnings for this shape."""
         return dict(self.shape_warns)
